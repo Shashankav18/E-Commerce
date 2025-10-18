@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" type="text/css" href="css/style/style.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+	<title>DBMS miniproject</title>
+</head>
+<body>
+	<section id="header">
+		<h2 class="dbms">DBMS</h2>
+		<div>
+			<ul id="navbar">
+				<li><a href="ecommerce.html">Home</a></li>
+				<li><a href="shop.html" class="active">Shop</a></li>
+				<li><a href="about.html">About</a></li>
+				<li><a href="contact.html">Contact</a></li>
+				
+			</ul>
+		</div>
+	</section>
+
+	<section id="prodetails" class="section-p1">
+		<div class="single-pro-image" >
+			<img src="image/iphone.png" width="100%" id="MainImg">
+			<div class="small-img-group">
+				<div class="small-img-col">
+					<img src="image/iphone.png" width="100%" class="small-img">
+				</div>
+			
+			
+				<div class="small-img-col">
+					<img src="image/iphone2.png" width="100%" class="small-img">
+				</div>
+			</div>
+
+		</div>
+		<div class="single-pro-details">
+			<h6>Apple</h6>
+			<h4>Iphone 15 pro max</h4>
+			<h2>$1100</h2>
+			<input type="number" name="" value="1">
+			<a href="form.html?product=Iphone 15 pro max" onclick="setDefaultValue('Iphone 15 pro max')"><button class="normal">Shop Now</button></a>
+			<h4>Product Details</h4>
+			<span>
+
+iPhone 15 Pro Max (White,256gb), a titanium marvel, boasts an aerospace-grade build, making it the lightest Pro model ever. The A17 Pro Chip marks a historic leap in Apple GPUs, delivering unparalleled graphics performance and immersive gaming experiences. The camera system shines with a 48 MP Main camera, offering remarkable detail and automatic portrait enhancements. Convenience is key with the Action button for quick tasks and Focus filters. Plus, it's USB 3 compatible, revolutionizing data transfer speeds. This iPhone even shares its charging cable with your Mac or iPad.
+</span>
+		</div>
+	</section>
+	
+	<section id="newsletter" class="section-p1 section-m1">
+		<div class="newstext">
+			<h4>Sign Up For Newsletters</h4>
+			<p>Get E-mail updates about our latest shop and <span>special offers.</span></p>
+		</div>
+		<div class="form">
+			<input type="text" name="" placeholder="enter the e-mail">
+			<button class="normal">Sign-Up</button>
+		</div>
+	</section>
+
+	
+	<footer class="section-p1">
+		<div class="col" >
+			<h4 style="font-size:27px;">DBMS</h4><br>
+			<h5 style="font-size: 18px;">Contact</h5>
+			<p><b>Address:</b>Srinivas Institute of Technology</p>
+			<p><b>Phone:</b>(+91) 6948503485 /(+91) 6446346346</p>
+			<p><strong>Hours</strong> 10:00 - 18.00 Mon-Sat</p>
+			<p><strong>Follow Us</strong></p>
+			<div class="icon">
+			<i class="fa-brands fa-instagram"></i>		<i class="fa-brands fa-facebook"></i>
+			<i class="fa-brands fa-github"></i>
+			<i class="fa-brands fa-linkedin"></i>
+		</div>
+		</div>
+		<div class="col">
+			<h4>About</h4>
+			<a href="#">About Us</a>
+			<a href="#">Privacy Policy</a>
+			<a href="#">Delivery information</a>
+			<a href="#">Terms & Conditions</a>
+			<a href="#">Contact Us</a>
+		</div>
+		<div class="col">
+			<h4>My Account</h4>
+			<a href="#">Sign In</a>
+			<a href="#">View Cart</a>
+			<a href="#">My Wishist</a>
+			<a href="#">Track My Order</a>
+			<a href="#">Help</a>
+		</div>
+
+		<div class="col install">
+			<h4>Install</h4>
+			<p>From Google play or App Store to download </p>
+			<div class="icon">			<i class="fa-brands fa-google-play"></i>
+			<i class="fa-brands fa-app-store"></i>
+			<p>Secured Payment Gateways</p>
+			<i class="fa-brands fa-cc-visa"></i>
+			<i class="fa-brands fa-google-pay"></i>
+			<i class="fa-brands fa-paypal"></i>
+		</div>
+		</div>
+
+		<div class="copyright">
+			<p>DMBS Ecommerce Mini Project ©️</p>
+		</div>
+	</footer>
+
+	<script>
+		var MainImg=document.getElementById("MainImg");
+		var smallimg=document.getElementsByClassName("small-img");
+
+		smallimg[0].onclick=function(){
+			MainImg.src=smallimg[0].src;
+		}
+			smallimg[1].onclick=function(){
+			MainImg.src=smallimg[1].src;
+		}
+		function setDefaultValue(productName) {
+    localStorage.setItem('defaultProduct', productName);
+  }
+	</script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link rel="stylesheet" href="css/style/style2.css" />
+  </head>
+  <body>
+    <section class="container">
+      <header>Shop Now</header>
+      <form class="form" action="php/connect.php" method="post">
+         <div class="select-box">
+               <select name="sec" id="productSelect" onchange="updateTotalPrice()" readonly>
+        <option hidden>Select Product</option>
+        <option value="Samsung watch6">Samsung watch6</option>
+        <option value="Samsung s24 ultra">Samsung s24 ultra</option>
+        <option value="Iphone 15 pro max">Iphone 15 pro max</option>
+        <option value="ASUS ROG Strix Scar 17 SE">ASUS ROG Strix Scar 17 SE</option>
+        <option value="Hover Air 1">Hover Air 1</option>
+        <option value="Macbook Air Apple M2">Macbook Air Apple M2</option>
+        <option value="Vivo x100">Vivo x100</option>
+        <option value="SONY WH-XB910N">SONY WH-XB910N</option>
+    </select>
+            </div>
+            <div class="input-box">
+    <label>Quantity</label>
+    <input type="number" placeholder="Enter the Quantity" name="quantity" required id="formQuantity" onchange="updateTotalPrice()">
+            </div>
+        <div class="input-box">
+          <label>Full Name</label>
+          <input type="text" placeholder="Enter full name" name="name" required />
+        </div>
+
+        <div class="input-box">
+          <label>Email Address</label>
+          <input type="text" placeholder="Enter email address" name="email" required />
+        </div>
+
+        <div class="column">
+          
+          <div class="input-box">
+            <label>Phone Number</label>
+            <input type="text" placeholder="Enter your phone number" name="phone" required />
+          </div>
+        </div>
+          
+        <div class="select-box">
+         <select name="payment">
+                <option hidden>Payment</option>
+                <option>COD</option>
+                <option>UPI</option>
+              </select>
+        </div>
+        <div class="input-box address">
+          <label>Address</label>
+          <input type="text" placeholder="Enter street address" name="address" required />
+          
+        </div>
+
+        <div class="input-box">
+    <label>Total Price</label>
+    <input type="text" placeholder="Total Price" name="totalprice" id="totalPrice" readonly>
+        </div>
+        <button name="Submit">Place Order</button>
+
+      </form>
+    </section>
+
+    <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    // Function to get query parameter value
+    function getQueryParam(param) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(param);
+    }
+
+    // Set default value for product select box
+    const productSelect = document.querySelector('select[name="sec"]');
+    const defaultProduct = getQueryParam('product') || localStorage.getItem('defaultProduct');
+
+    if (defaultProduct) {
+      productSelect.value = defaultProduct;
+      localStorage.removeItem('defaultProduct'); // Clear the stored value after use
+    }
+  });
+  const productPrices = {
+        'Samsung watch6': 300,
+        'Samsung s24 ultra': 1090,
+        'Iphone 15 pro max': 1100,
+        'ASUS ROG Strix Scar 17 SE': 1500,
+        'Hover Air 1': 250,
+        'Macbook Air Apple M2': 1300,
+        'Vivo x100': 790,
+        'SONY WH-XB910N': 120
+        // Add other products and their prices here
+    };
+
+    function updateTotalPrice() {
+        const productSelect = document.getElementById("productSelect");
+        const formQuantity = document.getElementById("formQuantity").value;
+        const selectedProduct = productSelect.options[productSelect.selectedIndex].value;
+        document.getElementById("totalPrice").value = `${formQuantity * productPrices[selectedProduct]}`;
+    }
+</script>
+
+  </body>
+</html>
